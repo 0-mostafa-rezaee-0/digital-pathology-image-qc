@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide QC: is this image good enough to score?</title>
+  <meta name="description" content="Damage a pathology image with a slider and watch the quality check and the Ki-67 score react.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Is this image good enough to score?</h1>
+      <p>A computer will give a score for any picture, even a bad one. This page checks the picture first:
+        <strong>pass</strong>, <strong>review</strong> or <strong>reject</strong>, with reasons. Pick an image,
+        damage it with the slider, and watch both the quality call and the cancer score react.</p>
+      <p class="warning"><strong>Research demo, not a diagnostic tool.</strong>
+        Images you open stay in your browser.</p>
+    </header>
+
+    <section aria-labelledby="choose">
+      <h2 id="choose">1. Choose an image</h2>
+      <div id="samples" class="samples"></div>
+      <div class="upload">
+        <label for="file">Or open your own, 40x</label>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+        <label for="stain">Stain</label>
+        <select id="stain">
+          <option value="ihc">Ki-67: brown and blue</option>
+          <option value="he">H&amp;E: pink and purple</option>
+        </select>
+      </div>
+    </section>
+
+    <section aria-labelledby="damage">
+      <h2 id="damage">2. Damage it</h2>
+      <div class="controls">
+        <label for="defect">Defect</label>
+        <select id="defect"></select>
+        <label for="amount">Amount: <output id="amountText" for="amount"></output></label>
+        <input id="amount" type="range">
+      </div>
+      <p id="about" class="muted"></p>
+    </section>
+
+    <section aria-labelledby="result">
+      <h2 id="result">3. See what happens</h2>
+      <p id="status" role="status">Loading…</p>
+      <div class="view">
+        <figure>
+          <canvas id="view" width="512" height="512" role="img" aria-label="The image with flagged cells"></canvas>
+          <figcaption>
+            <label class="check"><input id="cells" type="checkbox" checked> Show flagged cells</label>
+            <span class="key"><span class="swatch blurred"></span>out of focus</span>
+            <span class="key"><span class="swatch thick"></span>too dark</span>
+            <span class="key"><span class="swatch ink"></span>pen ink</span>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="call" id="call" data-call="">–</p>
+          <ul id="reasons"></ul>
+          <p id="notes" class="muted"></p>
+          <dl class="scores" id="scores">
+            <div><dt>Ki-67 index, original image</dt><dd id="before">–</dd></div>
+            <div><dt>Ki-67 index, as shown</dt><dd id="after">–</dd><dd class="sub" id="shift"></dd></div>
+            <div><dt>Index, usable cells only</dt><dd id="usable">–</dd><dd class="sub" id="usableNote"></dd></div>
+            <div><dt>Nuclei found</dt><dd id="nuclei">–</dd><dd class="sub" id="nucleiNote"></dd></div>
+          </dl>
+          <p id="noScore" class="muted" hidden>This is an H&amp;E image, so there is no Ki-67 score. Only the quality check runs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="study">
+      <h2 id="study">4. The same defect on 94 test tiles</h2>
+      <p id="studyText"></p>
+      <div id="chart" class="chart"></div>
+      <details><summary>Show the numbers</summary><div id="table" class="scroll"></div></details>
+    </section>
+
+    <section aria-labelledby="trust">
+      <h2 id="trust">5. How far to trust it</h2>
+      <ul id="limits"></ul>
+      <div class="scroll"><table id="real"></table></div>
+    </section>
+
+    <footer>
+      Images, all CC BY 4.0: Ki-67 tiles from <a href="https://zenodo.org/records/4751737">DeepLIIF</a>
+      (Ghahremani et al. 2022), real defects from <a href="https://zenodo.org/records/10809442">HistoArtifacts</a>
+      (Kanwal 2024), scanner pair from <a href="https://zenodo.org/records/16517924">SCORPION</a> (Ryu et al. 2025).
+      Cropped; the defects you add are simulated.
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

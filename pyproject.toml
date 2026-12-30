@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slideqc"
+version = "0.1.0"
+description = "Is this pathology image good enough to score? Quality control before a digital score (research demo)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pillow>=10"]
+
+[project.scripts]
+slideqc = "slideqc.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+study = ["scikit-learn>=1.4", "tifffile>=2024.1", "imagecodecs>=2024.1", "openpyxl>=3.1", "onnxruntime>=1.18", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+slideqc = ["thresholds.json", "ki67/params.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+
+[tool.ruff]
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

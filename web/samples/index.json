@@ -1,0 +1,50 @@
+[
+ {
+  "file": "ki67_30.png",
+  "title": "Ki-67, about 30% brown",
+  "stain": "ihc",
+  "source": "DeepLIIF_Testing_Set/Lung_26000_36000_0_0.png"
+ },
+ {
+  "file": "ki67_15.png",
+  "title": "Ki-67, about 15% brown",
+  "stain": "ihc",
+  "source": "DeepLIIF_Testing_Set/Bladder_38000_42000_0_1.png"
+ },
+ {
+  "file": "ki67_6.png",
+  "title": "Ki-67, about 6% brown",
+  "stain": "ihc",
+  "source": "DeepLIIF_Testing_Set/Bladder_48000_56000_0_1.png"
+ },
+ {
+  "file": "he_at2.png",
+  "title": "H&E, scanner 1",
+  "stain": "he",
+  "source": "SCORPION_dataset/slide_30/sample_1/AT2.jpg"
+ },
+ {
+  "file": "he_gt450.png",
+  "title": "Same tissue, scanner 2",
+  "stain": "he",
+  "source": "SCORPION_dataset/slide_30/sample_1/GT450.jpg"
+ },
+ {
+  "file": "real_blur.png",
+  "title": "Real blur",
+  "stain": "he",
+  "source": "histoartifacts/test__blur__test_blur_1004.png"
+ },
+ {
+  "file": "real_fold.png",
+  "title": "Real fold",
+  "stain": "he",
+  "source": "histoartifacts/test__fold__test_fold_102.png"
+ },
+ {
+  "file": "real_bubble.png",
+  "title": "Real air bubble",
+  "stain": "he",
+  "source": "histoartifacts/test__bubble__test_bubble_137.png"
+ }
+]
